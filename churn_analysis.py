@@ -17,7 +17,7 @@ print(f"Customers: {len(df)}")
 print(f"Overall churn: {df['churn_flag'].mean():.1%}")
 
 # 3. Churn rate by group, with one chart each
-for col in ["Contract", "tenure_band", "PaymentMethod", "TechSupport"]:
+for col in ["Contract", "tenure_band", "PaymentMethod", "TechSupport","InternetService"]:
     rate = df.groupby(col, observed=True)["churn_flag"].mean().mul(100).round(1)
     print(f"\nChurn % by {col}\n{rate.to_string()}")
     ax = rate.plot(kind="barh", title=f"Churn rate (%) by {col}")
@@ -25,3 +25,4 @@ for col in ["Contract", "tenure_band", "PaymentMethod", "TechSupport"]:
     plt.tight_layout()
     plt.savefig(f"churn_by_{col}.png", dpi=120)
     plt.close()
+print(df.groupby(["InternetService", "Contract"])["churn_flag"].mean().mul(100).round(1))
