@@ -12,3 +12,7 @@
 **Recommendations:** annual-plan incentives, first-year onboarding, promote automatic payments and tech support.
 
 **Limits:** sample data; these are associations, not proof of cause.
+## My addition: internet service
+Highest churn: [service type] at [x]%.
+Possible reason: [your idea].
+What I would check next: [how you would test it].
